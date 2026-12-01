@@ -261,3 +261,12 @@ main:focus{outline:none}
 .wm{display:inline-block;height:.9em;aspect-ratio:900/438;margin-left:.06em;vertical-align:baseline;background:var(--verde);-webkit-mask:url(/logos/raices-wordmark.png) center/contain no-repeat;mask:url(/logos/raices-wordmark.png) center/contain no-repeat;forced-color-adjust:none}
 .on-dark .wm{background:var(--arena)}
 .wm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Blog */
+.posts{list-style:none;padding:0;margin:0;display:grid;gap:40px 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.post-card a{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--verde)}
+.post-card img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.post-meta{font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--terra-text)}
+.post-title{font:600 clamp(24px,2.6vw,30px)/1.15 var(--serif)}
+.post-desc{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.post-card a:hover .post-title{color:var(--terra-text)}}
+.post-card a:active{transform:scale(.99)}
