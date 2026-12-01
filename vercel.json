@@ -3,9 +3,15 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [{ "type": "host", "value": "raicesmultiespacio.vercel.app" }],
-      "destination": "https://raicesmultiespacio.com/:path*",
+      "destination": "https://raicesmultiespacio.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "raicesmultiespacio.vercel.app" }],
+      "destination": "https://raicesmultiespacio.com/:path",
       "statusCode": 301
     }
   ]
