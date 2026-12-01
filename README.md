@@ -2,7 +2,7 @@
 
 Sitio web estático del salón de eventos Raíces Multiespacio, en Corrientes. Presenta el salón, la galería cubierta con parrilla y el parque: hasta 140 personas, con fotos del lugar y consulta por WhatsApp.
 
-**En vivo:** https://raicesmultiespacio.vercel.app
+**En vivo:** https://raicesmultiespacio.com
 
 ## Deploy
 
