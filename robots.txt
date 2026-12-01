@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raicesmultiespacio.vercel.app/sitemap.xml
