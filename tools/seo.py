@@ -60,9 +60,10 @@ SAME_AS = [
     "https://www.facebook.com/profile.php?id=61579843346665",
     "https://festeia.com/b/raices-multiespacio",
     "https://maps.app.goo.gl/1E3z4XwhuYqMYVKa9",
+    "https://www.argentino.com.ar/raices-multiespacio-F110EC0021AD842",
 ]
-# TODO(Leandro): sumar a SAME_AS las URLs exactas de las fichas de Portal Casamientos
-# y argentino.com.ar (no las tenemos confirmadas).
+# TODO: sumar a SAME_AS la ficha de Portal Casamientos cuando la aprueben y cargue:
+# https://www.portalcasamientos.com.ar/recepciones-quintas-hoteles-estancias-playa/raices-multiespacio-q7hqp/
 # TODO(Leandro): horario de atención/visitas (openingHoursSpecification). Hoy solo
 # figura "Atención 24 h por WhatsApp" en contactPoint; no lo inventamos.
 # TODO(Leandro): medios de pago aceptados (paymentAccepted), si querés publicarlos.
