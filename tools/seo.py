@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://raicesmultiespacio.com"
 VENUE_ID = SITE + "/#raices"
 WEBSITE_ID = SITE + "/#website"
+WEBSITE_REF = {"@type": "WebSite", "@id": WEBSITE_ID, "name": "Raíces Multiespacio", "url": SITE + "/"}
 
 TITLES = {
     "index.html": "Raíces Multiespacio · Salón de eventos en Corrientes",
@@ -166,7 +167,7 @@ def fix_ld(rel, s, og_image):
             if WEBSITE_ID not in s:
                 new += "\n" + dump(website())
         elif t == "WebPage":
-            d["isPartOf"] = {"@id": WEBSITE_ID}
+            d["isPartOf"] = WEBSITE_REF
             d["about"] = venue_short()
             if og_image:
                 d["primaryImageOfPage"] = {"@type": "ImageObject", "url": og_image}
@@ -208,14 +209,14 @@ def fix_ld(rel, s, og_image):
             for g in d["@graph"]:
                 if g.get("@type") == "WebPage":
                     g["about"] = venue_short()
-                    g["isPartOf"] = {"@id": WEBSITE_ID}
+                    g["isPartOf"] = WEBSITE_REF
                 elif g.get("@type") in ("BlogPosting", "Blog"):
                     for k in ("author", "publisher"):
                         if isinstance(g.get(k), dict) and g[k].get("@id") == VENUE_ID:
                             g[k] = {"@id": VENUE_ID, "@type": ["EventVenue", "LocalBusiness"], "name": "Raíces Multiespacio", "url": SITE + "/",
                                     "logo": {"@type": "ImageObject", "url": SITE + "/logos/logo-raices-512.png"}}
                     if g.get("@type") == "Blog":
-                        g["isPartOf"] = {"@id": WEBSITE_ID}
+                        g["isPartOf"] = WEBSITE_REF
             new = dump(d)
         if new:
             out = out[:m.start()] + new + out[m.end():]
@@ -255,6 +256,11 @@ def process(path):
     oga = re.search(r'<meta property="og:image:alt" content="([^"]*)">', s)
     if oga and 'twitter:image:alt' not in s:
         s = re.sub(r'(<meta name="twitter:image" content="[^"]*">)', r'\1\n<meta name="twitter:image:alt" content="%s">' % oga.group(1).replace("\\", "\\\\"), s, count=1)
+
+    # alt de og:image que no corresponde a la foto
+    if rel == "casamientos.html" and og_image and og_image.endswith("04-salon-armado-mesas-redondas.jpg"):
+        s = s.replace('content="La galería cubierta de Raíces mirando al jardín, de día">',
+                      'content="Salón de Raíces Multiespacio armado con mesas redondas para una fiesta">')
 
     # logo liviano y favicons chicos
     s = s.replace('width="2363" height="2363" src="/logos/logo-Raices_5-claro-fondotransp.png"',
