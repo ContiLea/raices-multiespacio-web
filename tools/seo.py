@@ -64,9 +64,11 @@ SAME_AS = [
 ]
 # TODO: sumar a SAME_AS la ficha de Portal Casamientos cuando la aprueben y cargue:
 # https://www.portalcasamientos.com.ar/recepciones-quintas-hoteles-estancias-playa/raices-multiespacio-q7hqp/
-# TODO(Leandro): horario de atención/visitas (openingHoursSpecification). Hoy solo
-# figura "Atención 24 h por WhatsApp" en contactPoint; no lo inventamos.
-# TODO(Leandro): medios de pago aceptados (paymentAccepted), si querés publicarlos.
+# Sin openingHoursSpecification a propósito: no hay horario fijo (Leandro, 2026-12-01).
+# Se trabaja por reserva, las visitas se agendan antes y WhatsApp responde 24/7.
+PAYMENT = "Efectivo, transferencia bancaria"
+CONTACT_DESC = ("Atención 24/7 por WhatsApp. No hay horario fijo: se trabaja por reserva "
+                "y las visitas se agendan previamente.")
 AREA = {"@type": "City", "name": "Corrientes", "containedInPlace": {"@type": "State", "name": "Corrientes"}}
 
 # Solo datos publicados en el sitio.
@@ -120,6 +122,12 @@ def venue_full(old):
         "areaServed": AREA,
     } for n, p in OFFERS]
     v["knowsLanguage"] = "es"
+    v["paymentAccepted"] = PAYMENT
+    v["currenciesAccepted"] = "ARS"
+    v.pop("openingHoursSpecification", None)
+    cp = v.get("contactPoint")
+    for c in (cp if isinstance(cp, list) else [cp] if cp else []):
+        c["description"] = CONTACT_DESC
     return v
 
 
