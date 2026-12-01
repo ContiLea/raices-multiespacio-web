@@ -8,6 +8,7 @@ estilos.css. Es idempotente: si cambiás estilos.css, corrélo de nuevo.
 tools/blog.py lo corre al final.
 """
 import glob
+import hashlib
 import os
 import re
 
@@ -75,13 +76,20 @@ def hero_preload(s):
     return tag + ' fetchpriority="high">\n'
 
 
+def css_version():
+    # Versión en la URL: si cambia estilos.css, el celu no usa la copia vieja del caché.
+    data = open(os.path.join(ROOT, "estilos.css"), "rb").read()
+    return hashlib.md5(data).hexdigest()[:8]
+
+
 def block(s, css):
+    v = css_version()
     b = "<!-- perf:start -->\n"
     b += "".join('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>\n' % f for f in FONTS)
     b += hero_preload(s)
     b += "<style>%s</style>\n" % css
-    b += '<link rel="stylesheet" href="/estilos.css" media="print" onload="this.media=\'all\'">\n'
-    b += '<noscript><link rel="stylesheet" href="/estilos.css"></noscript>\n'
+    b += '<link rel="stylesheet" href="/estilos.css?v=%s" media="print" onload="this.media=\'all\'">\n' % v
+    b += '<noscript><link rel="stylesheet" href="/estilos.css?v=%s"></noscript>\n' % v
     b += FAB_JS + "\n"
     b += "<!-- perf:end -->"
     return b
