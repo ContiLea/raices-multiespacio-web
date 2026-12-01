@@ -36,8 +36,8 @@ p{margin:0;text-wrap:pretty}
 .btn-primary:active{background:#7f4a30}
 .btn-ghost{background:transparent;color:var(--verde);border-color:var(--verde)}
 .btn-ghost:hover{background:var(--verde);color:var(--crema)}
-.on-dark .btn-ghost,.hero .btn-ghost{color:var(--crema);border-color:var(--crema)}
-.on-dark .btn-ghost:hover,.hero .btn-ghost:hover{background:var(--crema);color:var(--verde)}
+.on-dark .btn-ghost,.hero .btn-ghost,.phero .btn-ghost{color:var(--crema);border-color:var(--crema)}
+.on-dark .btn-ghost:hover,.hero .btn-ghost:hover,.phero .btn-ghost:hover{background:var(--crema);color:var(--verde)}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:520px){.btn-row .btn{flex:1 1 100%}}
 /* logo crop (the PNG is a square with padding) */
@@ -217,6 +217,7 @@ p{margin:0;text-wrap:pretty}
 .phero .wrap{position:relative;z-index:1;width:100%;padding-top:110px;padding-bottom:clamp(40px,6vw,72px)}
 .phero h1{font-size:clamp(40px,7vw,84px);max-width:16ch;margin-bottom:20px}
 .phero h1 .kicker{margin-bottom:18px;color:var(--arena)}
+.phero .script{color:var(--arena)}
 .phero p{font-size:clamp(18px,2.2vw,21px);max-width:52ch;margin-bottom:28px;color:#f4f4e0}
 .crumbs{font-size:14px;margin-bottom:18px;color:var(--arena)}
 .crumbs a{color:var(--arena)}
