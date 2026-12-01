@@ -258,3 +258,6 @@ main:focus{outline:none}
 /* 6. tarifas: precio dominante y cifras alineadas */
 .prow strong{font-size:clamp(32px,4.6vw,48px);font-variant-numeric:tabular-nums lining-nums}
 .prow b{font-size:16px;letter-spacing:.02em}
+.wm{display:inline-block;height:.9em;aspect-ratio:900/438;margin-left:.06em;vertical-align:baseline;background:var(--verde);-webkit-mask:url(/logos/raices-wordmark.png) center/contain no-repeat;mask:url(/logos/raices-wordmark.png) center/contain no-repeat;forced-color-adjust:none}
+.on-dark .wm{background:var(--arena)}
+.wm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
