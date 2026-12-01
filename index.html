@@ -29,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilos.css">
-<!-- TODO: falta código postal y horario de atención; no se agregan al schema hasta tener el dato oficial. -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -50,7 +49,8 @@
   "streetAddress": "Los Lapachos (Calle Ex vías) y Las Araucarias, B° Santa Margarita",
   "addressLocality": "Corrientes",
   "addressRegion": "Corrientes",
-  "addressCountry": "AR"
+  "addressCountry": "AR",
+  "postalCode": "W3400"
  },
  "geo": {
   "@type": "GeoCoordinates",
@@ -63,7 +63,28 @@
  ],
  "priceRange": "$150.000 - $450.000",
  "currenciesAccepted": "ARS",
- "maximumAttendeeCapacity": 140
+ "maximumAttendeeCapacity": 140,
+ "contactPoint": {
+  "@type": "ContactPoint",
+  "telephone": "+54 379 401-1150",
+  "contactType": "reservations",
+  "availableLanguage": "es",
+  "description": "Atención 24 h por WhatsApp. Las visitas se agendan.",
+  "hoursAvailable": {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ],
+   "opens": "00:00",
+   "closes": "23:59"
+  }
+ }
 }
 </script>
 <script type="application/ld+json">
@@ -303,8 +324,8 @@
         <div>
           <p class="n">ACCESO</p>
           <h3 style="margin:10px 0 12px">Estacionamiento y acceso</h3>
-          <p class="muted">Parque y estacionamiento externo para tus invitados, a 400 m de Av. Maipú.</p>
-          <ul><li>Estacionamiento externo</li><li>WiFi Starlink</li><li>Grupo electrógeno</li></ul>
+          <p class="muted">Estacionamiento para unos 10 autos adentro y 10 afuera, a 400 m de Av. Maipú.</p>
+          <ul><li>Unos 10 autos adentro y 10 afuera</li><li>WiFi Starlink</li><li>Grupo electrógeno</li></ul>
         </div>
         <div class="space-imgs">
           <img src="/fotos/20-acceso-estacionamiento.jpg" alt="Acceso de tierra con autos estacionados junto al salón" loading="lazy">
@@ -488,6 +509,7 @@
         <address>Los Lapachos (Calle Ex vías) y Las Araucarias, B° Santa Margarita, Corrientes</address>
         <p class="muted">Frente al Hípico Santa Catalina. Se ingresa desde Av. Maipú, a 400 m.</p>
         <p>Teléfono y WhatsApp: <a class="tel" href="tel:+5493794011150">+54 379 401-1150</a><br>Email: <a href="mailto:raicesmultiespacio.ok@gmail.com">raicesmultiespacio.ok@gmail.com</a></p>
+        <p class="muted">Atención 24 h por WhatsApp. Las visitas se agendan.</p>
         <p class="reviews"><strong>4,9</strong><span>en Google, 11 reseñas (al 30/11/2026)</span><a href="https://maps.app.goo.gl/1E3z4XwhuYqMYVKa9" target="_blank" rel="noopener">Ver reseñas en Google</a></p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://maps.app.goo.gl/1E3z4XwhuYqMYVKa9" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a>
