@@ -1,3 +1,8 @@
+/* fuentes propias (antes Google Fonts) */
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/eb-garamond.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400 800;font-display:swap;src:url(/fonts/eb-garamond-italic.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/raleway.woff2) format("woff2")}
+@font-face{font-family:"Mrs Saint Delafield";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mrs-saint-delafield.woff2) format("woff2")}
 :root{
   --verde:#152824; --oliva:#7C8164; --salvia:#A2A18B; --terra:#B4704C; --terra-d:#9A5A3A; --terra-text:#8A4E30;
   --arena:#E2CBAA; --crema:#F4F4E0; --ink:#152824;
@@ -28,15 +33,17 @@ p{margin:0;text-wrap:pretty}
 .muted{color:#3d4a45}
 .on-dark{background:var(--verde);color:var(--crema)} .on-dark .muted{color:#d6d6c2}
 .on-dark a{color:var(--arena)}
+.on-dark .btn-primary{color:#fff}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;min-height:52px;padding:14px 22px;font:800 14px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
 .btn svg{width:20px;height:20px;flex:none}
-.btn-primary{background:var(--terra);color:#fff;border-color:var(--terra)}
-@media (hover:hover) and (pointer:fine){.btn-primary:hover{background:var(--terra-d);border-color:var(--terra-d);color:#fff}}
+.btn-primary{background:var(--terra-d);color:#fff;border-color:var(--terra-d)}
+@media (hover:hover) and (pointer:fine){.btn-primary:hover{background:var(--terra-text);border-color:var(--terra-text);color:#fff}}
 .btn-primary:active{background:#7f4a30}
 .btn-ghost{background:transparent;color:var(--verde);border-color:var(--verde)}
 @media (hover:hover) and (pointer:fine){.btn-ghost:hover{background:var(--verde);color:var(--crema)}}
 .on-dark .btn-ghost,.hero .btn-ghost,.phero .btn-ghost{color:var(--crema);border-color:var(--crema)}
+.hero .btn-ghost,.phero .btn-ghost{background:rgba(21,40,36,.72)}
 @media (hover:hover) and (pointer:fine){.on-dark .btn-ghost:hover,.hero .btn-ghost:hover,.phero .btn-ghost:hover{background:var(--crema);color:var(--verde)}}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:520px){.btn-row .btn{flex:1 1 100%}}
@@ -258,7 +265,7 @@ main:focus{outline:none}
 /* 6. tarifas: precio dominante y cifras alineadas */
 .prow strong{font-size:clamp(32px,4.6vw,48px);font-variant-numeric:tabular-nums lining-nums}
 .prow b{font-size:16px;letter-spacing:.02em}
-.wm{display:inline-block;height:.9em;aspect-ratio:900/438;margin-left:.06em;vertical-align:baseline;background:var(--verde);-webkit-mask:url(/logos/raices-wordmark.png) center/contain no-repeat;mask:url(/logos/raices-wordmark.png) center/contain no-repeat;forced-color-adjust:none}
+.wm{display:inline-block;height:.9em;aspect-ratio:900/438;margin-left:.06em;vertical-align:baseline;background:var(--verde);-webkit-mask:url(/logos/raices-wordmark.webp) center/contain no-repeat;mask:url(/logos/raices-wordmark.webp) center/contain no-repeat;forced-color-adjust:none}
 .on-dark .wm{background:var(--arena)}
 .wm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Blog */
@@ -270,3 +277,7 @@ main:focus{outline:none}
 .post-desc{color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.post-card a:hover .post-title{color:var(--terra-text)}}
 .post-card a:active{transform:scale(.99)}
+/* botón flotante: aparece al bajar, cuando ya no se ven los botones de arriba */
+.js-fab .fab{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1),visibility .2s,background .15s}
+.js-fab .fab.show{opacity:1;visibility:visible;transform:none}
+.js-fab .fab.show:active{transform:scale(.97)}

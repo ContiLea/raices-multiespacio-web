@@ -49,7 +49,7 @@ def read_posts():
 
 def shell_parts():
     s = open(SHELL, encoding="utf-8").read()
-    head_links = re.search(r'(<link rel="icon".*?<link rel="stylesheet" href="/estilos.css">)', s, re.S).group(1)
+    head_links = re.search(r'(<link rel="icon".*?(?:<!-- perf:end -->|<link rel="stylesheet" href="/estilos.css">(?!</noscript>)))', s, re.S).group(1)
     body_top = s[s.index("</head>"):s.index('<main id="contenido" tabindex="-1">') + len('<main id="contenido" tabindex="-1">')]
     final = re.search(r'(<section class="sec on-dark final">.*?</section>)', s, re.S).group(1)
     btns = re.search(r'(<div class="btn-row">.*?</div>)', s[s.index('class="phero"'):], re.S).group(1)
@@ -220,3 +220,5 @@ if __name__ == "__main__":
     # Títulos cortos, hreflang, robots y datos estructurados (ver tools/seo.py)
     import runpy
     runpy.run_path(os.path.join(ROOT, "tools", "seo.py"), run_name="__main__")
+    # CSS crítico, fuentes y foto precargadas, botón flotante al bajar (ver tools/perf.py)
+    runpy.run_path(os.path.join(ROOT, "tools", "perf.py"), run_name="__main__")
