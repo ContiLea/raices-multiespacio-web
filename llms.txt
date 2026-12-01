@@ -101,6 +101,12 @@ Catering y bebidas, vajilla, mantelería (se puede sumar por $25.000), decoraci�
 - [Talleres y retiros](https://raicesmultiespacio.com/talleres-y-retiros)
 - [Guía para elegir salón de eventos en Corrientes](https://raicesmultiespacio.com/guia-elegir-salon-corrientes)
 
+## Blog
+
+- [Blog](https://raicesmultiespacio.com/blog): guías y checklists para organizar eventos en Corrientes.
+- [Checklist para organizar un cumple de 15 en Corrientes](https://raicesmultiespacio.com/blog/checklist-cumple-de-15-corrientes): qué resolver y en qué orden, desde invitados y seña hasta el cronograma de la noche.
+- [Evento en verano en Corrientes: cómo planificar el calor y la lluvia](https://raicesmultiespacio.com/blog/evento-verano-corrientes-calor-lluvia): horario, espacios cubiertos, plan B para la lluvia, cortes de luz y mosquitos.
+
 ## Optional
 
 - [Mapa del sitio](https://raicesmultiespacio.com/sitemap.xml)
