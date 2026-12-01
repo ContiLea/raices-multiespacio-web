@@ -20,3 +20,9 @@ Las notas están en `blog-src/` (una por archivo: encabezado entre `<!-- -->` y 
 4. Push a `main`.
 
 El menú, el pie y los botones del blog se copian de `guia-elegir-salon-corrientes.html` cada vez que corrés el script. `blog-src/` y `tools/` no se publican (`.vercelignore`).
+
+## SEO y GEO
+
+`python3 tools/seo.py` ajusta todas las páginas: títulos cortos, meta robots, hreflang `es-AR`, tamaños de `og:image`, logo liviano en WebP y datos estructurados (salón `EventVenue`/`LocalBusiness` con servicios, precios desde y comodidades, `WebSite`, `Service` por tipo de evento, `Article` en la guía). Es idempotente y `tools/blog.py` lo corre al final. Si regenerás cualquier página, corrélo después.
+
+`404.html` es la página de error, `robots.txt` abre el sitio a buscadores y asistentes de IA, y `vercel.json` define el caché de fotos y logos. Los datos pendientes están marcados con `TODO(Leandro)` en `tools/seo.py`.

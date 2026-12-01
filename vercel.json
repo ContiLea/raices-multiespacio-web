@@ -4,15 +4,76 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "raicesmultiespacio.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "raicesmultiespacio.vercel.app"
+        }
+      ],
       "destination": "https://raicesmultiespacio.com/",
       "statusCode": 301
     },
     {
       "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "raicesmultiespacio.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "raicesmultiespacio.vercel.app"
+        }
+      ],
       "destination": "https://raicesmultiespacio.com/:path",
       "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fotos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/logos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/estilos.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }

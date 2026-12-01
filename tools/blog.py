@@ -217,3 +217,6 @@ def build():
 
 if __name__ == "__main__":
     build()
+    # Títulos cortos, hreflang, robots y datos estructurados (ver tools/seo.py)
+    import runpy
+    runpy.run_path(os.path.join(ROOT, "tools", "seo.py"), run_name="__main__")
